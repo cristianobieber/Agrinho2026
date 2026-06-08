@@ -1,0 +1,253 @@
+/* ==========================================
+   1. VARIÁVEIS DO SISTEMA (:ROOT)
+   ========================================== */
+   :root {
+    /* Cores */
+    --primary-color: #1b4d3e;
+    --secondary-color: #c7f9cc;
+    --accent-color: #38b000;
+    --bg-color: #f8f9fa;
+    --text-color: #212529;
+    --white: #ffffff;
+    
+    /* Tipografia e Espaçamentos */
+    --base-font-size: 100%; /* Respeita a config do navegador */
+    --radius: 8px;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    
+    /* Transições */
+    --transition-smooth: all 0.3s ease;
+}
+
+/* Modo de Alto Contraste (WCAG Compliance) */
+body.high-contrast {
+    --primary-color: #000000;
+    --secondary-color: #ffff00;
+    --accent-color: #ffff00;
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --white: #000000;
+}
+
+/* ==========================================
+   2. RESETS E ACESSIBILIDADE BÁSICA
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: var(--base-font-size);
+    scroll-behavior: smooth;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: var(--transition-smooth);
+}
+
+/* Foco Visível para Navegação por Teclado */
+*:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Link de Salto Oculto (Aparece ao usar Tab) */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    background: var(--accent-color);
+    color: black;
+    padding: var(--spacing-md);
+    z-index: 9999;
+}
+.skip-link:focus {
+    top: 0;
+}
+
+/* Barra de Acessibilidade */
+.accessibility-bar {
+    background-color: var(--primary-color);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-lg);
+}
+.accessibility-bar button {
+    background: var(--white);
+    color: var(--text-color);
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: var(--radius);
+}
+
+/* ==========================================
+   3. LAYOUT E COMPONENTES (MOBILE-FIRST)
+   ========================================== */
+
+/* Header */
+.main-header {
+    background-color: var(--white);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-md);
+    gap: var(--spacing-sm);
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-md);
+}
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary-color), #2a7561);
+    color: white;
+    padding: var(--spacing-lg);
+}
+.btn-primary {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: #000;
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-decoration: none;
+    border-radius: var(--radius);
+    margin-top: var(--spacing-md);
+    font-weight: bold;
+}
+
+/* Seções Gerais */
+.section-title {
+    text-align: center;
+    margin: var(--spacing-lg) 0;
+}
+
+/* ==========================================
+   4. COMPONENTES AVANÇADOS (GRID & CARROSSEL)
+   ========================================== */
+
+/* Carrossel Dinâmico */
+.carousel-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto var(--spacing-lg);
+    overflow: hidden;
+}
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    list-style: none;
+}
+.carousel-item {
+    min-width: 100%;
+    padding: var(--spacing-lg);
+    background: var(--white);
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.carousel-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--spacing-sm);
+}
+.carousel-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    cursor: pointer;
+    border-radius: var(--radius);
+}
+
+/* Accordion (FAQ) */
+.accordion-container {
+    max-width: 600px;
+    margin: 0 auto var(--spacing-lg);
+    padding: 0 var(--spacing-md);
+}
+.accordion-header {
+    width: 100%;
+    background-color: var(--white);
+    border: 1px solid #ccc;
+    padding: var(--spacing-md);
+    text-align: left;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: var(--radius);
+}
+.accordion-content {
+    background-color: var(--white);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    padding: 0 var(--spacing-md);
+    border-inline: 1px solid #ccc;
+}
+
+/* ==========================================
+   5. ANIMAÇÃO DE SCROLL (SCROLL REVEAL)
+   ========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================
+   6. MEDIA QUERIES (DESKTOP GRID)
+   ========================================== */
+@media (min-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    /* Configuração de Grid Customizável para Telas Grandes */
+    .carousel-track-container {
+        /* Se preferir desativar o carrossel no desktop e usar Grid: */
+        /* display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; */
+    }
+}

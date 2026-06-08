@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTech Solucoes | Tecnologia Sustentavel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="#conteudo-principal" class="skip-link">Ir para o conteúdo principal</a>
+
+    <div class="accessibility-bar" role="toolbar" aria-label="Ferramentas de Acessibilidade">
+        <button id="btn-increase-font" aria-label="Aumentar tamanho do texto">A+</button>
+        <button id="btn-decrease-font" aria-label="Diminuir tamanho do texto">A-</button>
+        <button id="btn-contrast" aria-label="Alternar Alto Contraste">Contraste</button>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo" aria-label="EcoTech Home">EcoTech</a>
+            <nav aria-label="Navegação Principal">
+                <ul class="nav-links">
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="conteudo-principal">
+
+        <section class="hero-section" aria-labelledby="hero-title">
+            <div class="hero-content reveal">
+                <h1 id="hero-title">Inovação Verde para o Futuro Digital</h1>
+                <p>Criamos soluções tecnológicas de alto desempenho com pegada de carbono zero.</p>
+                <a href="#produtos" class="btn-primary">Conhecer Soluções</a>
+            </div>
+        </section>
+
+        <section id="produtos" class="products-section reveal" aria-labelledby="products-title">
+            <h2 id="products-title" class="section-title">Nossos Produtos</h2>
+            
+            <div class="carousel-container">
+                <div class="carousel-track-container">
+                    <ul class="carousel-track" id="carousel-list" role="region" aria-live="polite">
+                        </ul>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn prev" id="prev-btn" aria-label="Slide anterior">❮</button>
+                    <button class="carousel-btn next" id="next-btn" aria-label="Próximo slide">❯</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="faq-section reveal" aria-labelledby="faq-title">
+            <h2 id="faq-title" class="section-title">Perguntas Frequentes</h2>
+            <div class="accordion-container" id="faq-accordion">
+                </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 EcoTech Soluções. Desenvolvido com foco em acessibilidade e performance.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
